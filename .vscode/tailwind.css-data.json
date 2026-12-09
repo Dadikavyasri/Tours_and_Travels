@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "atDirectives": [
+    {
+      "name": "@tailwind",
+      "description": "Injects Tailwind CSS base, component, and utility styles."
+    },
+    {
+      "name": "@apply",
+      "description": "Inlines Tailwind utility classes into custom CSS rules."
+    }
+  ]
+}

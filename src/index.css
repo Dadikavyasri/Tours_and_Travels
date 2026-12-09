@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FAF8F5;
+    color: #1C2520;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight text-ink-900;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest-700 px-6 py-3 text-sm font-semibold text-ivory-50 shadow-sm transition-all duration-200 hover:bg-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-700 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-forest-700/20 bg-white px-6 py-3 text-sm font-semibold text-forest-700 transition-all duration-200 hover:border-forest-700 hover:bg-forest-50 focus:outline-none focus:ring-2 focus:ring-forest-700 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-sand {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-sand-500 px-6 py-3 text-sm font-semibold text-ink-900 shadow-sm transition-all duration-200 hover:bg-sand-400 focus:outline-none focus:ring-2 focus:ring-sand-500 focus:ring-offset-2;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-ivory-300 bg-white px-4 py-2.5 text-sm text-ink-900 placeholder-ink-400 transition focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-ivory-300/80 bg-white shadow-card;
+  }
+
+  .admin-glass .card-surface {
+    background-color: rgb(255 255 255 / 0.9);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 26px rgb(27 59 43 / 0.08);
+  }
+
+  .admin-glass thead {
+    background-color: #FAF8F5;
+  }
+
+  .admin-backdrop-fade {
+    animation: admin-backdrop-fade 400ms ease-out both;
+  }
+
+  .landing-slide {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+
+  .landing-slide.is-active {
+    opacity: 1;
+  }
+
+  .landing-slide.is-active .landing-slide-image {
+    animation: landing-ken-burns 8s ease-out both;
+  }
+
+  .landing-scroll-indicator {
+    animation: landing-scroll 2s ease-in-out infinite;
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity 650ms ease, transform 650ms ease;
+  }
+
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes landing-ken-burns {
+  from {
+    transform: scale(1.02);
+  }
+
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes landing-scroll {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+
+  50% {
+    transform: translate(-50%, 0.4rem);
+  }
+}
+
+@keyframes admin-backdrop-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-slide,
+  .landing-scroll-indicator,
+  .scroll-reveal {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .landing-slide-image {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .landing-slide {
+    opacity: 0 !important;
+  }
+
+  .landing-slide:first-child,
+  .scroll-reveal {
+    opacity: 1 !important;
+  }
+
+  .landing-slide-image,
+  .scroll-reveal {
+    transform: none !important;
+  }
+
+  .admin-backdrop-fade {
+    animation: none !important;
+  }
+}
