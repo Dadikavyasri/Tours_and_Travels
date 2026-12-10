@@ -82,7 +82,7 @@ export default function GalleryPage() {
       <TravelPageHero
         eyebrow="Visual journal"
         title="Travel Photo Gallery"
-        description="Explore travel inspiration. Once Supabase is connected, this gallery will show the photographs managed from your admin dashboard."
+        description="Browse moments from mountain valleys, coastal backwaters, heritage palaces and boutique retreats across our journeys."
       >
           {displayedCategories.length > 0 && (
             <div className="mt-7 flex flex-wrap gap-2">
